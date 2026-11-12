@@ -7,6 +7,7 @@ public class Member {
     private String name;
     private Tier tier;
 
+
     public Member(int id, String name, Tier tier){
         this.id = id;
         this.name = name;
@@ -36,3 +37,4 @@ public class Member {
         return name + " (" + tier + ") ";
     }
 }
+

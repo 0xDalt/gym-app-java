@@ -10,5 +10,7 @@ public class GymApp {
 
         System.out.println(sophie.getTier());
         System.out.println("user id"+ liam.getId()+" : "+ liam.getName());
+
+        System.out.println("The basic price is " + Tier.BASIC.getPrice());
     }
 }
