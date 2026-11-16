@@ -1,28 +1,15 @@
 package model;
 
-public class Member {
+public class Member extends Person{
 
-
-    private final int id;
-    private String name;
     private Tier tier;
 
-
     public Member(int id, String name, Tier tier){
-        this.id = id;
-        this.name = name;
+        super(id,name);
         this.tier = tier;
     }
     public Member(int id, String name){
         this(id, name, Tier.BASIC);
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public Tier getTier() {
@@ -32,9 +19,10 @@ public class Member {
     public void setTier(Tier tier) {
         this.tier = tier;
     }
+
     @Override
     public String toString(){
-        return name + " (" + tier + ") ";
+        return super.toString() + " (" + getTier() + ") ";
     }
 }
 

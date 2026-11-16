@@ -1,4 +1,5 @@
 package app;
+import model.Gym;
 import model.Member;
 import model.Tier;
 
@@ -7,10 +8,14 @@ public class GymApp {
     public static void main(String[] args) {
         Member liam = new Member(1, "Liam", Tier.BASIC);
         Member sophie = new Member(2,"Sophie");
+        Gym gym = new Gym();
 
-        System.out.println(sophie.getTier());
-        System.out.println("user id"+ liam.getId()+" : "+ liam.getName());
+        gym.addMember(liam);
+        gym.addMember(sophie);
 
-        System.out.println("The basic price is " + Tier.BASIC.getPrice());
+        gym.listAllMembers();
+
+        //System.out.println(liam);
+
     }
 }

@@ -10,23 +10,31 @@ while Member class describes just one.
 public class Gym {
     // holds all gym members, private so only Gym can change the list
     private List<Member> members = new ArrayList<Member>();
+
     //adds one member object to the list
-    public void addMember(Member member){
+    public void addMember(Member member) {
         members.add(member);
     }
-    public Member findMemberById (int id){
-        for ( Member member : members){
-            if (member.getId() == id){//compare member.GetId with id
+
+    public Member findMemberById(int id) {
+        for (Member member : members) {
+            if (member.getId() == id) {//compare member.GetId with id
                 return member; //return the match
             }
         }
         return null;
     }
 
-    public void removeMember ( int id){
-      Member found = findMemberById(id); // call findMembers method to get ref to a Member object or null, found store ref to Member obj that has ID or null
-        if (found != null){ //if not null
+    public void removeMember(int id) {
+        Member found = findMemberById(id); // call findMembers method to get ref to a Member object or null, found store ref to Member obj that has ID or null
+        if (found != null) { //if not null
             members.remove(found);// remove the ref to the list
+        }
+    }
+
+    public void listAllMembers() {
+        for (Member member : members) {
+            System.out.println(member);
         }
     }
 }
