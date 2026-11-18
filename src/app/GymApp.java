@@ -14,6 +14,7 @@ public class GymApp {
         gym.addMember(sophie);
 
         gym.listAllMembers();
+        System.out.println(Tier.BASIC.getDescription());
 
         //System.out.println(liam);
 

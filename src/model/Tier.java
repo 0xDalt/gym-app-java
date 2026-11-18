@@ -12,4 +12,7 @@ public enum Tier{
     Tier(int price) {
         this.price = price;
     }
+
+    public String getDescription() {return name() + " - €" + getPrice() + " per month";
+    }
 }

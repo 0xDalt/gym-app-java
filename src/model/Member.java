@@ -13,7 +13,7 @@ public class Member extends Person{
     }
 
     public Tier getTier() {
-        return tier;
+        return this.tier;
     }
 
     public void setTier(Tier tier) {
