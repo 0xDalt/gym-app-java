@@ -1,6 +1,6 @@
 package model;
 
-public class Person {
+public abstract class Person {
     private final int id;
     private String name;
 
@@ -12,6 +12,8 @@ public class Person {
     public int getId() {
         return id;
     }
+    public abstract String getRole();
+
 
     public String getName(){
         return name;

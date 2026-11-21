@@ -24,5 +24,10 @@ public class Member extends Person{
     public String toString(){
         return super.toString() + " (" + getTier() + ") ";
     }
+
+    @Override
+    public String getRole(){
+        return "Member";
+    }
 }
 

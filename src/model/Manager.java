@@ -16,4 +16,9 @@ private String jobTitle;
     public String toString(){
         return super.toString() + " - " + jobTitle;
     }
+
+    @Override
+   public String getRole(){
+        return "Manager - " + jobTitle;
+    }
 }
