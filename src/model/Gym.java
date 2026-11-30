@@ -1,5 +1,6 @@
 package model;
 
+import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,5 +37,15 @@ public class Gym {
         for (Member member : members) {
             System.out.println(member);
         }
+    }
+
+    public List<Member> findMembers(MemberFilter filter){
+        List<Member> matches = new ArrayList<>();
+        for( Member member : members){
+            if (filter.matches(member)){
+                matches.add(member);
+            }
+        }
+        return matches;
     }
 }

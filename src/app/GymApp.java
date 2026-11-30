@@ -9,7 +9,7 @@ public class GymApp {
 
     public static void main(String[] args) {
 
-        Member liam = new Member(1, "Liam", Tier.BASIC);
+        Member liam = new Member(1, "Liam", Tier.PREMIUM);
         Member sophie = new Member(2,"Sophie");
         Gym gym = new Gym();
         Manager man = new Manager(1,"Joe", "Floor Manager");
@@ -37,6 +37,9 @@ public class GymApp {
         System.out.println(man.getRole() + " " + man.getName());
 
         //System.out.println(liam);
+
+        List<Member> test = gym.findMembers(new PremiumFilter());
+        System.out.println(test);
 
     }
 }
