@@ -14,6 +14,26 @@ public class GymApp {
         Gym gym = new Gym();
         Manager man = new Manager(1,"Joe", "Floor Manager");
 
+        Payment p1 = new Payment(1, 60.00, PaymentMethod.CARD);
+        Payment p2 = new Payment(2, 60.00, PaymentMethod.CRYPTO);
+
+        System.out.println(p1 == p2);
+        System.out.println(p1.equals(p2));
+        System.out.println(p1.fee());
+
+        List<Person> people = new ArrayList<>();
+        people.add(liam);
+        people.add(sophie);
+        people.add(man);
+
+        for(Person p : people){
+            if( p instanceof Member){
+                System.out.println(p.getName() +" is a member and" +
+                        " there tier is "+((Member) p).getTier());
+            } else if (p instanceof Manager){
+                System.out.println(p.getName() + " job title "+ ((Manager) p).getJobTitle());
+            }
+        }
 
         List<String> days = new ArrayList<>();
         days.add("Monday");
