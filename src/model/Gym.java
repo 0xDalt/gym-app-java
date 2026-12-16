@@ -48,4 +48,9 @@ public class Gym {
         }
         return matches;
     }
+    public void addMembers (Member ...newMembers){
+        for (Member nm : newMembers){
+            addMember(nm);
+        }
+    }
 }

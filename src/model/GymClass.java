@@ -7,7 +7,7 @@ import java.time.LocalTime;
 public final class GymClass {
 
     private final List<String>days;
-    private String name;
+    private final String name;
     private final LocalTime startTime;
 
 
@@ -18,7 +18,7 @@ public final class GymClass {
     }
 
     public List<String> getDays() {
-        return days;
+        return new ArrayList<>(days);
     }
 
     public String getName(){

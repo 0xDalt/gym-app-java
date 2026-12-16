@@ -27,11 +27,11 @@ public class GymApp {
         people.add(man);
 
         for(Person p : people){
-            if( p instanceof Member){
-                System.out.println(p.getName() +" is a member and" +
-                        " there tier is "+((Member) p).getTier());
-            } else if (p instanceof Manager){
-                System.out.println(p.getName() + " job title "+ ((Manager) p).getJobTitle());
+            if( p instanceof Member per){
+                System.out.println(per.getName() +" is a member and" +
+                        " their tier is "+ per.getTier());
+            } else if (p instanceof Manager m){
+                System.out.println(m.getName() + " job title "+ (m.getJobTitle()));
             }
         }
 
@@ -45,14 +45,15 @@ public class GymApp {
         days.add("Sunday");
         System.out.println(days);
         System.out.println(yoga);
+        yoga.getDays().add("Wednesday");
+        System.out.println(yoga);
 
 
 
-        gym.addMember(liam);
-        gym.addMember(sophie);
+        gym.addMembers(liam, sophie);
 
         gym.listAllMembers();
-        System.out.println(Tier.BASIC.getDescription());
+
 
         System.out.println(man.getRole() + " " + man.getName());
 
@@ -61,5 +62,8 @@ public class GymApp {
         List<Member> test = gym.findMembers(new PremiumFilter());
         System.out.println(test);
 
+        List<Member> basics =  gym.findMembers(m -> m.getTier() == Tier.BASIC);
+        System.out.println(basics);
     }
+
 }
