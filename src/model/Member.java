@@ -1,6 +1,6 @@
 package model;
 
-public class Member extends Person{
+public class Member extends Person implements Priced{
 
     private Tier tier;
 
@@ -29,5 +29,9 @@ public class Member extends Person{
     public String getRole(){
         return "Member";
     }
+
+    @Override
+    public int getMonthlyPrice() {
+    return getTier().getPrice();}
 }
 

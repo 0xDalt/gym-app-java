@@ -53,6 +53,7 @@ public class GymApp {
         gym.addMembers(liam, sophie);
 
         gym.listAllMembers();
+        System.out.println(liam.priceSummary());
 
 
         System.out.println(man.getRole() + " " + man.getName());
@@ -64,6 +65,11 @@ public class GymApp {
 
         List<Member> basics =  gym.findMembers(m -> m.getTier() == Tier.BASIC);
         System.out.println(basics);
+
+        System.out.println(liam.getMonthlyPrice());
+
+        System.out.println(Priced.applyDiscount(60,10));
+
     }
 
 }
