@@ -53,4 +53,13 @@ public class Gym {
             addMember(nm);
         }
     }
+    // JEP 532: primitive types in patterns
+    public int loyaltyDiscount(int months) {
+        return switch (months) {
+            case 0 -> 0;
+            case int m when m < 6 -> 0;
+            case int m when m < 12 -> 5;
+            case int m -> 10;
+        };
+    }
 }

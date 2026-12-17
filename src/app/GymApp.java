@@ -70,6 +70,11 @@ public class GymApp {
 
         System.out.println(Priced.applyDiscount(60,10));
 
+        // primitive types in patterns
+        System.out.println("3 months: " + gym.loyaltyDiscount(3) + "% off");
+        System.out.println("6 months: " + gym.loyaltyDiscount(6) + "% off");
+        System.out.println("24 months: " + gym.loyaltyDiscount(24) + "% off");
+
     }
 
 }
