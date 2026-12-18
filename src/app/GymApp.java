@@ -4,6 +4,7 @@ import model.*;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
 
 public class GymApp {
 
@@ -75,6 +76,11 @@ public class GymApp {
         System.out.println("6 months: " + gym.loyaltyDiscount(6) + "% off");
         System.out.println("24 months: " + gym.loyaltyDiscount(24) + "% off");
 
+
+        liam.setJoined(LocalDate.of(2025, 9, 1));
+        int months = liam.getMonthsAsMember();
+        System.out.println("Liam joined " + liam.getJoined() +
+                ", " + months + " months ago, so gets " + gym.loyaltyDiscount(months) + "% off");
     }
 
 }

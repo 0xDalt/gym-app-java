@@ -1,8 +1,11 @@
 package model;
+import java.time.LocalDate;
+import java.time.Period;
 
 public class Member extends Person implements Priced{
 
     private Tier tier;
+    private LocalDate joined = LocalDate.now();
 
     public Member(int id, String name, Tier tier){
         super(id,name);
@@ -33,5 +36,18 @@ public class Member extends Person implements Priced{
     @Override
     public int getMonthlyPrice() {
     return getTier().getPrice();}
+
+
+    public LocalDate getJoined() {
+        return joined;
+    }
+
+    public void setJoined(LocalDate joined) {
+        this.joined = joined;
+    }
+
+    public int getMonthsAsMember() {
+        return (int) Period.between(joined, LocalDate.now()).toTotalMonths();
+    }
 }
 

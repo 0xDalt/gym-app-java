@@ -5,6 +5,7 @@ public enum Tier{
 
     private final int price;
 
+
     public int getPrice() {
         return price;
     }
