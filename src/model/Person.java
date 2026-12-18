@@ -1,6 +1,6 @@
 package model;
 
-public abstract class Person {
+public abstract sealed class Person permits Member, Manager {
     private final int id;
     private String name;
 

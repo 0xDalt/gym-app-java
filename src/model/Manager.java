@@ -1,6 +1,6 @@
 package model;
 
-public class Manager extends Person {
+public final class Manager extends Person {
 private String jobTitle;
 
     public Manager(int id, String name, String jobTitle) {

@@ -5,6 +5,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Comparator;
 
 public class GymApp {
 
@@ -81,6 +83,24 @@ public class GymApp {
         int months = liam.getMonthsAsMember();
         System.out.println("Liam joined " + liam.getJoined() +
                 ", " + months + " months ago, so gets " + gym.loyaltyDiscount(months) + "% off");
+
+        for (Person p : people) {
+            System.out.println(p.getName() + " is a " + p.getRole());
+        }
+
+        var sorted = new ArrayList<Person>(people);
+        sorted.sort(Comparator.comparing(Person::getName));
+
+        sorted.forEach(System.out::println);
+
+        // array: a fixed-size list of the days the gym runs spin classes
+        String[] spinDays = {"Tuesday", "Thursday", "Saturday"};
+        System.out.println("Spin runs " + spinDays.length + " days a week, first on " + spinDays[0]);
+        GymClass spin = new GymClass("spin", Arrays.asList(spinDays), LocalTime.of(7, 0));
+        System.out.println(spin);
+
+        System.out.println(gym.findMemberByName("sophie"));
+        System.out.println(gym.membersReport());
     }
 
 }

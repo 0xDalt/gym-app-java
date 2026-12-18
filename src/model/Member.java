@@ -2,7 +2,7 @@ package model;
 import java.time.LocalDate;
 import java.time.Period;
 
-public class Member extends Person implements Priced{
+public final class Member extends Person implements Priced{
 
     private Tier tier;
     private LocalDate joined = LocalDate.now();

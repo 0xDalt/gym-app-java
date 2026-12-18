@@ -62,4 +62,27 @@ public class Gym {
             case int m -> 10;
         };
     }
+
+    // String API: equalsIgnoreCase ignores capital letters
+    public Member findMemberByName(String name) {
+        for (Member member : members) {
+            if (member.getName().equalsIgnoreCase(name)) {
+                return member;
+            }
+        }
+        return null;
+    }
+
+    // StringBuilder: one object, keep adding text to
+    public String membersReport() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Gym report\n");
+        for (Member member : members) {
+            sb.append(member.getName());
+            sb.append(" - ");
+            sb.append(member.getTier());
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
 }
