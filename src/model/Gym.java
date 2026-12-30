@@ -85,4 +85,12 @@ public class Gym {
         }
         return sb.toString();
     }
+
+    public Member getMemberById(int id) throws MemberNotFoundException {
+        Member found = findMemberById(id);
+        if (found == null) {
+            throw new MemberNotFoundException("No member with id " + id);
+        }
+        return found;
+    }
 }
